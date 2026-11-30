@@ -2881,5 +2881,18 @@
     "source_name": "Open Beauty Facts (ODbL) · içerik eksik",
     "source_url": "https://world.openbeautyfacts.org/product/8684252202379",
     "found_at": "2026-11-16"
+  },
+  {
+    "id": "off-gap-4005808861149",
+    "name": "Nivea Baby Nemlendirici Bakım Kremi (150 ml)",
+    "category": "cosmetic",
+    "candidate_barcode": "4005808861149",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Beauty Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openbeautyfacts.org/product/4005808861149",
+    "found_at": "2026-11-30"
   }
 ]
