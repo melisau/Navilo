@@ -3213,5 +3213,642 @@
     "source_name": "Open Food Facts (ODbL) · içerik eksik",
     "source_url": "https://world.openfoodfacts.org/product/8696362500344",
     "found_at": "2026-11-23"
+  },
+  {
+    "id": "off-gap-8691573099670",
+    "name": "eymencgu@gmail.com Aymen Hanune (cguhvv505@gmail.com)",
+    "category": "food",
+    "candidate_barcode": "8691573099670",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8691573099670",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8696368041674",
+    "name": "Activia X2 probiyotik shot Sade",
+    "category": "food",
+    "candidate_barcode": "8696368041674",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8696368041674",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8690632018812",
+    "name": "Nescafé Nescafe 3'ü 1 Arada Original Kahve 10'lu (10 x 17,5 G)",
+    "category": "food",
+    "candidate_barcode": "8690632018812",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8690632018812",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8699118041290",
+    "name": "Birşah %3.1 Yağlı UHT İçme Sütü",
+    "category": "food",
+    "candidate_barcode": "8699118041290",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8699118041290",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8694603004897",
+    "name": "Bénédicta Sauce bourguignonne",
+    "category": "food",
+    "candidate_barcode": "8694603004897",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8694603004897",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8690632760278",
+    "name": "Nesquik Cereal (450gm)",
+    "category": "food",
+    "candidate_barcode": "8690632760278",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8690632760278",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8692095344354",
+    "name": "Sek Quark Yaban Mersini 140 G",
+    "category": "food",
+    "candidate_barcode": "8692095344354",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8692095344354",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8690565026038",
+    "name": "Pınar %2.5 Yağlı Süt (1 L)",
+    "category": "food",
+    "candidate_barcode": "8690565026038",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8690565026038",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8694603081980",
+    "name": "Bénédicta Mayonnaise",
+    "category": "food",
+    "candidate_barcode": "8694603081980",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8694603081980",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8690574115020",
+    "name": "7UP Boisson gazeuse sans sucre",
+    "category": "food",
+    "candidate_barcode": "8690574115020",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8690574115020",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8691058005769",
+    "name": "Sirma Lemon Mineral Water (200ml)",
+    "category": "food",
+    "candidate_barcode": "8691058005769",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8691058005769",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8690526487403",
+    "name": "Eti Burçak Kurabi",
+    "category": "food",
+    "candidate_barcode": "8690526487403",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8690526487403",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8683508073732",
+    "name": "Ülker Çokonat Baklava",
+    "category": "food",
+    "candidate_barcode": "8683508073732",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8683508073732",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-16920958",
+    "name": "SEK Protein Quark (165 g)",
+    "category": "food",
+    "candidate_barcode": "16920958",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/16920958",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-5061013944373",
+    "name": "monster enerji içeceği (500 ml)",
+    "category": "food",
+    "candidate_barcode": "5061013944373",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/5061013944373",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-7622202207143",
+    "name": "Jelibon Kent jelibon sour (80)",
+    "category": "food",
+    "candidate_barcode": "7622202207143",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/7622202207143",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8690574114641",
+    "name": "Pepsi zero sugar",
+    "category": "food",
+    "candidate_barcode": "8690574114641",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8690574114641",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8720674125909",
+    "name": "Kruidvat Honey",
+    "category": "food",
+    "candidate_barcode": "8720674125909",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8720674125909",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8690526877860",
+    "name": "Lifalif Kuru yemişli yulaf Bar (35 g)",
+    "category": "food",
+    "candidate_barcode": "8690526877860",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8690526877860",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8690637892660",
+    "name": "Algida Keyif Kornet Kakao Vanilya (110 ml)",
+    "category": "food",
+    "candidate_barcode": "8690637892660",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8690637892660",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-5061013944526",
+    "name": "monster enerji (500 ml)",
+    "category": "food",
+    "candidate_barcode": "5061013944526",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/5061013944526",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8690574116744",
+    "name": "Lipton Ice Tea Tropikal (2 L)",
+    "category": "food",
+    "candidate_barcode": "8690574116744",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8690574116744",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8690533014234",
+    "name": "Eti Crax Baharatlı (80 g)",
+    "category": "food",
+    "candidate_barcode": "8690533014234",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8690533014234",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8594017421368",
+    "name": "Nutrend Peanut Butter Caramel Bar",
+    "category": "food",
+    "candidate_barcode": "8594017421368",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8594017421368",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8683130077184",
+    "name": "Ketçap Hellmans (460 g + 385 g)",
+    "category": "food",
+    "candidate_barcode": "8683130077184",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8683130077184",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-4602006363477",
+    "name": "Love Generation Medium Fixing Brow Gel Brow Glue - Medium Hold Transparent Brow Gel",
+    "category": "cosmetic",
+    "candidate_barcode": "4602006363477",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Beauty Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openbeautyfacts.org/product/4602006363477",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8809302966760",
+    "name": "Glossy Blossom Tırnak Süsleme Sticker Cuevly-966760",
+    "category": "cosmetic",
+    "candidate_barcode": "8809302966760",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Beauty Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openbeautyfacts.org/product/8809302966760",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8699067176197",
+    "name": "Lush Lash Doğal Kıl Flirty Takma Kirpik LU-619",
+    "category": "cosmetic",
+    "candidate_barcode": "8699067176197",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Beauty Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openbeautyfacts.org/product/8699067176197",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8684252211401",
+    "name": "Bee Beauty Kolonya Japon Kiraz Çiçeği 50 ml",
+    "category": "cosmetic",
+    "candidate_barcode": "8684252211401",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Beauty Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openbeautyfacts.org/product/8684252211401",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8680052520200",
+    "name": "Dermapeel Doğal İpek Yüz Kesesi",
+    "category": "cosmetic",
+    "candidate_barcode": "8680052520200",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Beauty Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openbeautyfacts.org/product/8680052520200",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8684849303328",
+    "name": "Glow Lift Yeşim Taşı Masaj Seti",
+    "category": "cosmetic",
+    "candidate_barcode": "8684849303328",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Beauty Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openbeautyfacts.org/product/8684849303328",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8683873581184",
+    "name": "Jowe Yenileyici ve Nemlendirici Çatlak Kremi 100 ml",
+    "category": "cosmetic",
+    "candidate_barcode": "8683873581184",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Beauty Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openbeautyfacts.org/product/8683873581184",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8684378716415",
+    "name": "Let'scrub Zeytinyağlı Salyangoz Sabunu 100 gr",
+    "category": "cosmetic",
+    "candidate_barcode": "8684378716415",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Beauty Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openbeautyfacts.org/product/8684378716415",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8850956034527",
+    "name": "Okey Zero Tenn Prezervatif 8'li",
+    "category": "cosmetic",
+    "candidate_barcode": "8850956034527",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Beauty Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openbeautyfacts.org/product/8850956034527",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-5050136582227",
+    "name": "Avon Yasemin Kokulu Banyo Köpüğü (1000 ml)",
+    "category": "cosmetic",
+    "candidate_barcode": "5050136582227",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Beauty Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openbeautyfacts.org/product/5050136582227",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8690506544089",
+    "name": "Duru Zeytinyağı & Kolajen Şampuan (500 ml)",
+    "category": "cosmetic",
+    "candidate_barcode": "8690506544089",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Beauty Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openbeautyfacts.org/product/8690506544089",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8680057427023",
+    "name": "Liviton Professional %6 20 Vol Oksidan Krem (60 ml)",
+    "category": "cosmetic",
+    "candidate_barcode": "8680057427023",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Beauty Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openbeautyfacts.org/product/8680057427023",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-4006000180847",
+    "name": "NIVEA Cocoa Butter El ve Vücut Bakım Kremi (400 ml)",
+    "category": "cosmetic",
+    "candidate_barcode": "4006000180847",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Beauty Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openbeautyfacts.org/product/4006000180847",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8680512633532",
+    "name": "Bioxcin Hydra Yüz Yıkama Jeli (500 ml)",
+    "category": "cosmetic",
+    "candidate_barcode": "8680512633532",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Beauty Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openbeautyfacts.org/product/8680512633532",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-7509546050638",
+    "name": "Colgate 2 in 1 Max Beyazlık Diş Macunu (100 ml)",
+    "category": "cosmetic",
+    "candidate_barcode": "7509546050638",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Beauty Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openbeautyfacts.org/product/7509546050638",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8695077172211",
+    "name": "Mr. Green Sıvı Beyaz Sabun (1000 ml)",
+    "category": "cosmetic",
+    "candidate_barcode": "8695077172211",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Beauty Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openbeautyfacts.org/product/8695077172211",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8695077122766",
+    "name": "Capitol Şampuan 700 ml Normal Saçlar İçin",
+    "category": "cosmetic",
+    "candidate_barcode": "8695077122766",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Beauty Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openbeautyfacts.org/product/8695077122766",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8683476332015",
+    "name": "RUDERM UVA/UVB Koruma SPF 50+ Güneş Kremi (50 ml)",
+    "category": "cosmetic",
+    "candidate_barcode": "8683476332015",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Beauty Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openbeautyfacts.org/product/8683476332015",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8683130125984",
+    "name": "Elidor Biberiye Dökülme Karşıtı Tonik 90 ml",
+    "category": "cosmetic",
+    "candidate_barcode": "8683130125984",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Beauty Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openbeautyfacts.org/product/8683130125984",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8684441801161",
+    "name": "Clasy Care Working Hands El Kremi (100 ml)",
+    "category": "cosmetic",
+    "candidate_barcode": "8684441801161",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Beauty Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openbeautyfacts.org/product/8684441801161",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8685119260006",
+    "name": "ELYSANE Pirinç Mayası Nar Özlü Beyazlatıcı Leke Karşıtı Derin ve Aydınlık Cilt Etkisi Nemlendirici Krem (150 ml)",
+    "category": "cosmetic",
+    "candidate_barcode": "8685119260006",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Beauty Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openbeautyfacts.org/product/8685119260006",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8691959714432",
+    "name": "Krafhell Hi-Clean Hijyenik Temizlik Bezi 275 Adet",
+    "category": "cosmetic",
+    "candidate_barcode": "8691959714432",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Beauty Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openbeautyfacts.org/product/8691959714432",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8691541003487",
+    "name": "Marmara Kolonya Marmara Limon Kolonyası 1 L",
+    "category": "cosmetic",
+    "candidate_barcode": "8691541003487",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Beauty Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openbeautyfacts.org/product/8691541003487",
+    "found_at": "2026-12-07"
+  },
+  {
+    "id": "off-gap-8682214730984",
+    "name": "Confort Islak Havlu (100 Adet)",
+    "category": "cosmetic",
+    "candidate_barcode": "8682214730984",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Beauty Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openbeautyfacts.org/product/8682214730984",
+    "found_at": "2026-12-07"
   }
 ]
