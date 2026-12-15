@@ -735,7 +735,10 @@
     "category": "cosmetic",
     "candidate_barcode": "3600531199081",
     "known_ingredients": "TALC, TRIISOSTEARIN, HYDROGENATED POLYDECENE, MAGNESIUM STEARATE, SYNTHETIC WAX, CALCIUM SODIUM BOROSILICATE, HDI/TRIMETHYLOL HEXYLLACTONE CROSSPOLYMER, SYNTHETIC FLUORPHLOGOPITE, CAPRYLYL GLYCOL, SILICA, CALCIUM ALUMINUM BOROSILICATE, PERLITE, TIN OXIDE, ALUMINA, MAGNESIUM SILICATE. MAY CONTAIN: MICA, CI 77891, CI 77491, CI 77492, CI 77499, CI 77400, CI 77742, CI 77000, CI 77007, CI 77163, CI 75470, CI 77510, CI 19140.",
-    "missing_fields": ["independent_barcode_confirmation", "package_photo"]
+    "missing_fields": [
+      "independent_barcode_confirmation",
+      "package_photo"
+    ]
   },
   {
     "id": "candidate-maybelline-nudes-of-new-york",
@@ -743,7 +746,10 @@
     "category": "cosmetic",
     "candidate_barcode": "3600531592974",
     "known_ingredients": "TALC, CAPRYLIC/CAPRIC TRIGLYCERIDE, ZINC STEARATE, ETHYLENE/ACRYLIC ACID COPOLYMER, BORON NITRIDE, SODIUM DEHYDROACETATE, PHENOXYETHANOL, ALUMINA, POLYETHYLENE TEREPHTHALATE, SORBIC ACID, SYNTHETIC FLUORPHLOGOPITE, SILICA, POLYURETHANE-33, TIN OXIDE. MAY CONTAIN: MICA, CI 77491, CI 77492, CI 77499, CI 77891, CI 77742, CI 75470, CI 77007, CI 77400, CI 19140, CI 77163, CI 77510, CI 77000.",
-    "missing_fields": ["independent_barcode_confirmation", "package_photo"]
+    "missing_fields": [
+      "independent_barcode_confirmation",
+      "package_photo"
+    ]
   },
   {
     "id": "candidate-loreal-le-shadow-stick-105",
@@ -751,19 +757,30 @@
     "category": "cosmetic",
     "candidate_barcode": "3600524144609",
     "known_ingredients": "AQUA, BUTYLENE GLYCOL, SYNTHETIC FLUORPHLOGOPITE, SODIUM STEARATE, SORBITAN ISOSTEARATE, GLYCERIN, DIMETHICONE, CALCIUM SODIUM BOROSILICATE, SORBITAN STEARATE, SILICA SILYLATE [NANO], PHENOXYETHANOL, SILICA, CALCIUM ALUMINUM BOROSILICATE, HYDROXYETHYLCELLULOSE, SODIUM HYDROXIDE, CITRIC ACID, TIN OXIDE, SODIUM PHOSPHATE, DISODIUM PHOSPHATE, POLYSORBATE 60. MAY CONTAIN: MICA, CI 77491, CI 77492, CI 77499, CI 77891, CI 77163.",
-    "missing_fields": ["barcode_variant_confirmation", "package_photo"]
+    "missing_fields": [
+      "barcode_variant_confirmation",
+      "package_photo"
+    ]
   },
   {
     "id": "candidate-loreal-le-shadow-stick-120",
     "name": "L'Oréal Paris Le Shadow Stick 120 Magnetic Mauve",
     "category": "cosmetic",
-    "missing_fields": ["barcode", "shade_specific_ingredients", "package_photo"]
+    "missing_fields": [
+      "barcode",
+      "shade_specific_ingredients",
+      "package_photo"
+    ]
   },
   {
     "id": "candidate-loreal-le-shadow-stick-230",
     "name": "L'Oréal Paris Le Shadow Stick 230 Magnetic Bronze",
     "category": "cosmetic",
-    "missing_fields": ["barcode", "shade_specific_ingredients", "package_photo"]
+    "missing_fields": [
+      "barcode",
+      "shade_specific_ingredients",
+      "package_photo"
+    ]
   },
   {
     "id": "candidate-wet-n-wild-lights-off",
@@ -771,7 +788,10 @@
     "category": "cosmetic",
     "candidate_barcode": "077802140760",
     "known_ingredients": "SYNTHETIC FLUORPHLOGOPITE, MAGNESIUM MYRISTATE, TALC, CALCIUM ALUMINUM BOROSILICATE, DIMETHICONE, CAPRYLIC/CAPRIC TRIGLYCERIDE, BORON NITRIDE, JOJOBA SEED OIL, TRIMETHYLSILOXYSILICATE, SILICA, PHENOXYETHANOL, MICROCRYSTALLINE CELLULOSE, TRIETHOXYCAPRYLYLSILANE, CAPRYLYL GLYCOL, ETHYLHEXYLGLYCERIN, HEXYLENE GLYCOL, ETHYLENE/PROPYLENE/STYRENE COPOLYMER, BUTYLENE/ETHYLENE/STYRENE COPOLYMER, O-CYMEN-5-OL, TIN OXIDE, WATER, ALUMINUM HYDROXIDE. MAY CONTAIN: CI 77266, CI 42090, CI 77289, IRON OXIDES, CI 77742, MICA, CI 16035, CI 77891, CI 77007.",
-    "missing_fields": ["Turkey_variant_confirmation", "package_photo"]
+    "missing_fields": [
+      "Turkey_variant_confirmation",
+      "package_photo"
+    ]
   },
   {
     "id": "candidate-wet-n-wild-heart-and-sol",
@@ -779,28 +799,41 @@
     "category": "cosmetic",
     "candidate_barcode": "077802140746",
     "known_ingredients": "SYNTHETIC FLUORPHLOGOPITE, TALC, MAGNESIUM MYRISTATE, DIMETHICONE, CAPRYLIC/CAPRIC TRIGLYCERIDE, SILICA, BORON NITRIDE, JOJOBA SEED OIL, TRIMETHYLSILOXYSILICATE, TRIETHOXYCAPRYLYLSILANE, CALCIUM ALUMINUM BOROSILICATE, PHENOXYETHANOL, MICROCRYSTALLINE CELLULOSE, CAPRYLYL GLYCOL, ETHYLHEXYLGLYCERIN, HEXYLENE GLYCOL, O-CYMEN-5-OL, ETHYLENE/PROPYLENE/STYRENE COPOLYMER, BUTYLENE/ETHYLENE/STYRENE COPOLYMER, WATER, TIN OXIDE, ALUMINUM HYDROXIDE.",
-    "missing_fields": ["Turkey_variant_confirmation", "full_colorant_list", "package_photo"]
+    "missing_fields": [
+      "Turkey_variant_confirmation",
+      "full_colorant_list",
+      "package_photo"
+    ]
   },
   {
     "id": "candidate-lykd-eyeshadow-base-999",
     "name": "LYKD Far Bazı 999 Transparan",
     "category": "cosmetic",
     "candidate_barcode": "2050000155567",
-    "missing_fields": ["ingredient_list", "package_photo"]
+    "missing_fields": [
+      "ingredient_list",
+      "package_photo"
+    ]
   },
   {
     "id": "candidate-beaulis-eyeshadow-159",
     "name": "Beaulis 159 Walnut",
     "category": "cosmetic",
     "candidate_barcode": "2050002828896",
-    "missing_fields": ["ingredient_list", "package_photo"]
+    "missing_fields": [
+      "ingredient_list",
+      "package_photo"
+    ]
   },
   {
     "id": "candidate-beaulis-eyeshadow-155",
     "name": "Beaulis 155 Moon Storm",
     "category": "cosmetic",
     "candidate_barcode": "2050002828940",
-    "missing_fields": ["ingredient_list", "package_photo"]
+    "missing_fields": [
+      "ingredient_list",
+      "package_photo"
+    ]
   },
   {
     "id": "off-gap-4084500065567",
@@ -2883,10 +2916,6 @@
     "found_at": "2026-11-16"
   },
   {
-    "id": "off-gap-4005808861149",
-    "name": "Nivea Baby Nemlendirici Bakım Kremi (150 ml)",
-    "category": "cosmetic",
-    "candidate_barcode": "4005808861149",
     "id": "off-gap-8711000532454",
     "name": "Jacobs",
     "category": "food",
@@ -2895,9 +2924,6 @@
       "ingredients",
       "package_photo"
     ],
-    "source_name": "Open Beauty Facts (ODbL) · içerik eksik",
-    "source_url": "https://world.openbeautyfacts.org/product/4005808861149",
-    "found_at": "2026-11-30"
     "source_name": "Open Food Facts (ODbL) · içerik eksik",
     "source_url": "https://world.openfoodfacts.org/product/8711000532454",
     "found_at": "2026-11-23"
@@ -3213,6 +3239,19 @@
     "source_name": "Open Food Facts (ODbL) · içerik eksik",
     "source_url": "https://world.openfoodfacts.org/product/8696362500344",
     "found_at": "2026-11-23"
+  },
+  {
+    "id": "off-gap-4005808861149",
+    "name": "Nivea Baby Nemlendirici Bakım Kremi (150 ml)",
+    "category": "cosmetic",
+    "candidate_barcode": "4005808861149",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Beauty Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openbeautyfacts.org/product/4005808861149",
+    "found_at": "2026-11-30"
   },
   {
     "id": "off-gap-8691573099670",
