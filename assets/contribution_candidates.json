@@ -4214,5 +4214,330 @@
     "source_name": "Open Food Facts (ODbL) · içerik eksik",
     "source_url": "https://world.openfoodfacts.org/product/8690504271994",
     "found_at": "2026-12-21"
+  },
+  {
+    "id": "off-gap-8690526953625",
+    "name": "Eti Çikolatalı Gofret (29 g)",
+    "category": "food",
+    "candidate_barcode": "8690526953625",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8690526953625",
+    "found_at": "2026-12-28"
+  },
+  {
+    "id": "off-gap-8690632246376",
+    "name": "Nestlé 1927 Bitter Çikolata",
+    "category": "food",
+    "candidate_barcode": "8690632246376",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8690632246376",
+    "found_at": "2026-12-28"
+  },
+  {
+    "id": "off-gap-8690998151857",
+    "name": "Balparmak Flower Honey (350 g)",
+    "category": "food",
+    "candidate_barcode": "8690998151857",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8690998151857",
+    "found_at": "2026-12-28"
+  },
+  {
+    "id": "off-gap-8694603004842",
+    "name": "Bénédicta Sauce poivre",
+    "category": "food",
+    "candidate_barcode": "8694603004842",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8694603004842",
+    "found_at": "2026-12-28"
+  },
+  {
+    "id": "off-gap-8691216097162",
+    "name": "HARIBO CHAMALLOWS Party (70g)",
+    "category": "food",
+    "candidate_barcode": "8691216097162",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8691216097162",
+    "found_at": "2026-12-28"
+  },
+  {
+    "id": "off-gap-8683508143831",
+    "name": "Ülker İstanbul 93 gr",
+    "category": "food",
+    "candidate_barcode": "8683508143831",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8683508143831",
+    "found_at": "2026-12-28"
+  },
+  {
+    "id": "off-gap-8690108000365",
+    "name": "BİNBOĞA Binboğa Çiçek Balı 1 Kg",
+    "category": "food",
+    "candidate_barcode": "8690108000365",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8690108000365",
+    "found_at": "2026-12-28"
+  },
+  {
+    "id": "off-gap-5000112664737",
+    "name": "Coca-Cola Coke Zero (330 ml)",
+    "category": "food",
+    "candidate_barcode": "5000112664737",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/5000112664737",
+    "found_at": "2026-12-28"
+  },
+  {
+    "id": "off-gap-5000112664522",
+    "name": "Cappy Pulpy Portakal",
+    "category": "food",
+    "candidate_barcode": "5000112664522",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/5000112664522",
+    "found_at": "2026-12-28"
+  },
+  {
+    "id": "off-gap-8690504013402",
+    "name": "Ulker Ülker Pötibör Çokokrem Kremalı Bisküvi 229 G",
+    "category": "food",
+    "candidate_barcode": "8690504013402",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8690504013402",
+    "found_at": "2026-12-28"
+  },
+  {
+    "id": "off-gap-8690767716546",
+    "name": "Sütaş kaşar 600",
+    "category": "food",
+    "candidate_barcode": "8690767716546",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8690767716546",
+    "found_at": "2026-12-28"
+  },
+  {
+    "id": "off-gap-8694603082109",
+    "name": "Heinz Sauce pita",
+    "category": "food",
+    "candidate_barcode": "8694603082109",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8694603082109",
+    "found_at": "2026-12-28"
+  },
+  {
+    "id": "off-gap-8690108008606",
+    "name": "BİNBOĞA Binboğa Kooperatif Çiçek Balı 850 G",
+    "category": "food",
+    "candidate_barcode": "8690108008606",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8690108008606",
+    "found_at": "2026-12-28"
+  },
+  {
+    "id": "off-gap-8699118075493",
+    "name": "Burch Sütlü Çikolatalı & Fındıklı Çıtır Müsli (275 g)",
+    "category": "food",
+    "candidate_barcode": "8699118075493",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8699118075493",
+    "found_at": "2026-12-28"
+  },
+  {
+    "id": "off-gap-8695077006806",
+    "name": "Dost yoğurt (500gr)",
+    "category": "food",
+    "candidate_barcode": "8695077006806",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8695077006806",
+    "found_at": "2026-12-28"
+  },
+  {
+    "id": "off-gap-8695077091253",
+    "name": "Dost Lactose Free Half Skimmed Milk",
+    "category": "food",
+    "candidate_barcode": "8695077091253",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8695077091253",
+    "found_at": "2026-12-28"
+  },
+  {
+    "id": "off-gap-8699270017874",
+    "name": "Kahve Dünyası Tambol Fındıklı Sütlü Çikolata",
+    "category": "food",
+    "candidate_barcode": "8699270017874",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8699270017874",
+    "found_at": "2026-12-28"
+  },
+  {
+    "id": "off-gap-8699270019250",
+    "name": "Kahve Dünyası Bonte Sütlü",
+    "category": "food",
+    "candidate_barcode": "8699270019250",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8699270019250",
+    "found_at": "2026-12-28"
+  },
+  {
+    "id": "off-gap-8695077015181",
+    "name": "Dost doğal süt (1lt)",
+    "category": "food",
+    "candidate_barcode": "8695077015181",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8695077015181",
+    "found_at": "2026-12-28"
+  },
+  {
+    "id": "off-gap-8690504011361",
+    "name": "Ülker Altınbaşak Kraker Tahıl Cipsi 120 G",
+    "category": "food",
+    "candidate_barcode": "8690504011361",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8690504011361",
+    "found_at": "2026-12-28"
+  },
+  {
+    "id": "off-gap-8690526001135",
+    "name": "Eti Cici Bebe",
+    "category": "food",
+    "candidate_barcode": "8690526001135",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8690526001135",
+    "found_at": "2026-12-28"
+  },
+  {
+    "id": "off-gap-8695077165855",
+    "name": "Binvezir Beyaz Peynir",
+    "category": "food",
+    "candidate_barcode": "8695077165855",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8695077165855",
+    "found_at": "2026-12-28"
+  },
+  {
+    "id": "off-gap-8690632031231",
+    "name": "Nescafé Nescafe Gold 100 G",
+    "category": "food",
+    "candidate_barcode": "8690632031231",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8690632031231",
+    "found_at": "2026-12-28"
+  },
+  {
+    "id": "off-gap-8445291594838",
+    "name": "Nestlé Çikolata Granola (300 g)",
+    "category": "food",
+    "candidate_barcode": "8445291594838",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8445291594838",
+    "found_at": "2026-12-28"
+  },
+  {
+    "id": "off-gap-8683508112059",
+    "name": "Ülker Go Ahead Portakallı ve Bitter Çikolatalı Kuruyemiş Bar (35 g)",
+    "category": "food",
+    "candidate_barcode": "8683508112059",
+    "missing_fields": [
+      "ingredients",
+      "package_photo"
+    ],
+    "source_name": "Open Food Facts (ODbL) · içerik eksik",
+    "source_url": "https://world.openfoodfacts.org/product/8683508112059",
+    "found_at": "2026-12-28"
   }
 ]
