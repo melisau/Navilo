@@ -2,14 +2,26 @@
 
 Başlangıç: 10 Ekim 2026. Aşamalar bağımlılık sırasındadır; süreler tek geliştirici ve yeni Flutter öğrenimi için planlama tahminleridir. Veri lisansı, uzman incelemesi ve cihaz testleri takvimi etkileyebilir. Tam kapsam tek MVP'ye sıkıştırılmayacak.
 
+## Mevcut durum (2 Ocak 2027)
+
+Aşağıdaki aşama maddeleri hedefin tamamını anlatır. Kodda şu an bulunanlar:
+
+- İçerik politikası: 34 kurallı taslak sözlük, negasyon ve E kodu biçimleri, 14 alerjen, vegan listesi. Uzman incelemesi yapılmadı.
+- Profil: kalıcı dil, beslenme tercihleri, alerjiler ve cilt anketi; tercihlere göre uyarılar; cihazdaki verileri silme.
+- Ürün: cihazdaki kütüphane, gömülü katalog (808 gıda, 918 kozmetik), katalogda arama ve tercihle çelişenleri gizleme, Supabase ortak katalog ve inceleme kuyruğu.
+- Yakalama: barkod, kamera/galeri, kırpma, cihazda OCR, metin düzeltme ve onay.
+- Yayın: paket kimliği, release imza ayarı ve gizlilik politikası taslağı (iletişim adresi eksik).
+
+Henüz yok: puan ve karşılaştırma, alternatifler, yönetim paneli, porsiyona bağlı FODMAP, sağlık/döngü koleksiyonları, tarifler. Gerçek telefonda kabul testi yapılmadı.
+
 ## 0 — Kapsam ve temel kararlar (2–4 gün)
 
 - [x] Flutter kararı; Android ilk geliştirme hedefi, iOS ikinci doğrulama hedefi.
 - [x] README, roadmap, kaynak prototipi ve taslak politika.
 - [ ] İlk pazar/ülke, dil, hedef kullanıcı ve çalışma adını kesinleştir.
-- [ ] Yayın için paket kimliği, hesap sahipliği, mağaza hesaplarını belirle.
+- [ ] Yayın için paket kimliği, hesap sahipliği, mağaza hesaplarını belirle. (Paket kimliği belirlendi: `com.melisau.navilo`.)
 - [ ] Flutter stable, Android SDK, emülatör ve fiziksel cihaz kurulumunu tamamla.
-- [ ] Platform klasörlerini üret, format/analyze/test çalıştır.
+- [x] Platform klasörlerini üret, format/analyze/test çalıştır.
 
 Çıkış ölçütü: başlangıç uygulaması fiziksel Android cihazda açılır; seçilen SDK sürümü ve bağımlılık kilidi kaydedilir.
 
@@ -123,8 +135,8 @@ Başlangıç: 10 Ekim 2026. Aşamalar bağımlılık sırasındadır; süreler t
 
 ## Sonraki somut iş listesi
 
-1. Flutter SDK kurulumu ve Android cihazda ilk açılış.
-2. Mevcut kaynakların format, analiz ve testlerini çalıştırma.
-3. Etiket ayrıştırıcı ve doğrulanmış sözlük kapsam tablosu.
-4. Cilt anketi ve kalıcı profil repository'si.
-5. Kamera/galeri → metin doğrulama → değerlendirme dikey akışı.
+1. Release sürümüyle gerçek telefonda kabul testi (barkod, kamera/OCR, izin reddi, çevrimdışı, ortak kataloğa gönderme).
+2. Gizlilik politikasına iletişim adresi ekleme ve metni KVKK açısından uzmana gösterme.
+3. Onay migration'ını inceleyip canlı Supabase'e uygulama.
+4. İçerik sözlüğünün uzman incelemesi ve kapsam tablosu.
+5. Gıda kayıtlarında alt kategori, besin değeri ve görsel eksiklerini tamamlama.

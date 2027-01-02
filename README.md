@@ -6,14 +6,16 @@ Navilo is a Flutter mobile app project for discovering and evaluating food, cosm
 
 ## Status
 
-Development prototype. The main flow now separates product capture, ingredient-text review and results. Native camera, cropping and OCR must still be validated on a physical Android device; static analysis is not a device test.
+Development prototype. The main flow now separates product capture, ingredient-text review and results. Barcode scanning, camera/gallery capture, cropping and on-device OCR are implemented but must still be validated on a physical Android device; static analysis is not a device test.
 
 ## Implemented
 
 - Skippable first-use introduction, remembered on this device.
 - A focused home screen with barcode scan, camera and gallery actions.
+- The barcode screen has a torch button, checks the GTIN check digit of scanned and typed codes, and offers retry or manual entry when camera permission is denied or the camera cannot open.
 - A separate review screen with source text, specific reading warnings and explicit completeness confirmation.
 - A separate results screen with ingredient chips, distinct gluten/lactose/sugar claim colours and expandable sources/limitations.
+- A bundled catalogue of 808 food and 918 cosmetic records (counted from `assets/curated_products.json` and `assets/curated_cosmetics.json`) that works offline and can be browsed and searched. A barcode scanned under the wrong category is still found, and evaluated with the rules of the product's own category.
 - Sequential barcode lookup across Open Food Facts, Open Beauty Facts, Open Products Facts and Open Pet Food Facts. A record is accepted only when the API reports `status: 1` and supplies ingredient text.
 - If barcode lookup fails, UPCitemdb can supply a product title and the Open Facts search endpoints can return ingredient-bearing candidates. A candidate is never selected automatically: the user must choose it and compare its barcode and ingredients against the package. Manual product-name search is also available.
 - Source, database update date, and an explicit unverified-community-data label are shown with results. Product-name matches are marked and require the same package review before analysis.
@@ -22,6 +24,8 @@ Development prototype. The main flow now separates product capture, ingredient-t
 - Optional text-only community contributions use Supabase: after OCR review, the user can explicitly consent to send the barcode, product name and reviewed ingredient text to a private moderation queue. Only approved records are returned to other users; personal photos and preferences are never included.
 - Persistent language, self-reported skin type and dietary preferences. Food results include a "For your preferences" section (`lib/domain/preference_fit.dart`) that lists conflicts first (gluten, lactose, sugar, refined sugar, vegan), FODMAP cautions and preferences that cannot be judged from ingredients (ketogenic, low-fat). It never states that a product is suitable. The food catalogue marks conflicting products and can hide them. The vegan check uses `assets/vegan.json`, a source-referenced list of common animal-derived names (Vegan Society, Regulation (EC) No 853/2004 via gov.ie, EFSA E 120); no match does not mean vegan. Beeswax (E901) and shellac (E904) count as animal-derived; additives that may be animal-derived (E471 and other fatty-acid emulsifiers, E322 lecithin unless soy or sunflower is named, E920, E966, flavourings under Regulation (EC) No 1334/2008) produce a caution, not a conflict (Deutscher Tierschutzbund E-number list). Food results also list the 14 regulated allergens (`assets/allergens.json`, Turkish Food Codex labelling regulation Annex 1 and FSA Annex II) separately as "contains" and "may contain"; users can mark their own allergies in the profile, which then show as conflicts or cautions. No allergen match does not mean allergen-free. Preferences do not generate recommendations.
 - A versioned avoidance dictionary with separate margarine, hydrogenated-oil and trans-fat records and explicit cosmetic ingredient lists.
+- A nine-question skin self-assessment with cosmetic fit notes (see below).
+- A privacy policy screen, and a "delete all my data on this device" action in the profile. Android backup and device transfer are disabled. See the [privacy policy draft](docs/PRIVACY_POLICY.md).
 - Larger touch targets, scalable system text, scrollable layouts, text labels alongside colours and Turkish/English interface copy.
 
 See [Mobile UX flow](docs/MOBILE_UX_FLOW.md) for the screen structure and device acceptance checks.
@@ -59,7 +63,7 @@ flutter devices
 flutter run -d <device-id>
 ```
 
-The no-overwrite option preserves existing sources; inspect the Git diff after platform generation. Local iOS builds require macOS and Xcode. Android is the first development target on Windows. Final application identifiers must be configured before publishing.
+The no-overwrite option preserves existing sources; inspect the Git diff after platform generation. Local iOS builds require macOS and Xcode. Android is the first development target on Windows. The application identifier is `com.melisau.navilo`; release builds need a signing key in `android/key.properties`, see [Android release](docs/ANDROID_RELEASE.md).
 
 ### Checks
 
@@ -71,11 +75,22 @@ The no-overwrite option preserves existing sources; inspect the Git diff after p
 ## Structure
 
 ```text
-lib/main.dart             Mobile capture, review and results flow
-lib/domain/policy.dart    Policy model and exact-token matching
-assets/policy.json        Versioned draft avoidance dictionary
-test/policy_test.dart     Critical matching scenarios
-docs/ROADMAP.md           Detailed roadmap in Turkish
+lib/main.dart             App entry point and shared screen state
+lib/home/                 Screens: home, capture, barcode scanner, review, result,
+                          catalogue, library, contribution, profile, criteria, privacy
+lib/domain/               Rules: ingredient text, policy matching, allergens, dietary
+                          analysis, preference fit, nutrition, GTIN, catalogue provenance
+lib/data/                 Product lookup, local library, settings, community
+                          submission and its session, local data wipe
+lib/features/skin_test/   Skin questionnaire, result storage and cosmetic fit
+lib/widgets/              Wordmark and ingredient explanations
+lib/theme/                Colours and theme
+lib/l10n/                 Turkish/English strings
+assets/                   Rule dictionaries, bundled catalogues, contribution list
+supabase/migrations/      Shared catalogue and moderation schema
+tool/                     Catalogue collection, import and validation scripts
+test/                     Unit and widget tests
+docs/                     Roadmap, setup guides, privacy policy and catalogue audits
 ```
 
 ## Dictionary limitations
@@ -88,21 +103,20 @@ Matching uses whole names anywhere in the text, so nested ingredients in parenth
 
 Flutter → repository layer → product/policy API → PostgreSQL.
 
-Local profiles first, followed by optional account-backed storage. Photo retention will be optional and time-limited. On-device OCR will be evaluated before choosing a server fallback. API secrets must remain on the server, with user-level access controls. Any AI explanations will use verified information; evaluation rules and scores will remain deterministic and versioned. A web panel will manage product evidence, dictionary reviews, and policy releases.
+Profiles are stored on the device today; account-backed storage may follow as an option. Photo retention will be optional and time-limited. OCR runs on the device; a server fallback has not been chosen. API secrets must remain on the server, with user-level access controls. Any AI explanations will use verified information; evaluation rules and scores will remain deterministic and versioned. A web panel will manage product evidence, dictionary reviews, and policy releases.
 
 ## Roadmap
 
-See [the detailed roadmap](docs/ROADMAP.md) for dependencies, acceptance criteria, and estimates. The following features are not implemented yet:
+See [the detailed roadmap](docs/ROADMAP.md) for dependencies, acceptance criteria, and estimates. The following work is not finished yet:
 
 1. Flutter setup and first Android device run.
-2. Dictionary review and robust label parsing.
-3. Skin questionnaire and persistent profiles.
-4. Camera/OCR device validation, lost-image recovery, barcode scanning, and stronger ingredient-section extraction.
-5. Product search, dietary filters, scoring, and comparisons.
-6. Alternatives and administration.
-7. Verified, serving-specific FODMAP integration.
-8. Reviewed IBS, PCOS, heart-health, menopause, and cycle-interest collections.
-9. Recipes, pilot testing, and store releases.
+2. Expert dictionary review and more robust label parsing.
+3. Camera, barcode and OCR validation on physical devices, lost-image recovery, and stronger ingredient-section extraction.
+4. Scoring and product comparisons.
+5. Alternatives and administration.
+6. Verified, serving-specific FODMAP integration.
+7. Reviewed IBS, PCOS, heart-health, menopause, and cycle-interest collections.
+8. Recipes, pilot testing, and store releases.
 
 Photo-based skin analysis is a separate future validation project. The first profile will be questionnaire-based.
 
@@ -124,7 +138,7 @@ Camera/gallery and on-device OCR are implemented. Real-image OCR accuracy and na
 
 ## Languages and dietary reference data
 
-The in-app EN/TR switch translates interface text and ingredient display names without translating or modifying the original OCR text. Turkish and English aliases resolve to stable rule IDs. Language choice is currently session-only; automatic translation, persistent locale and a full product catalog are not implemented.
+The in-app EN/TR switch translates interface text and ingredient display names without translating or modifying the original OCR text. Turkish and English aliases resolve to stable rule IDs. The language choice is remembered on the device. Automatic translation and a complete market-wide product catalogue are not implemented.
 
 `assets/dietary.json` contains source-attributed reference entries with bilingual aliases. FSA cereal guidance is reused under OGL v3.0 (Crown copyright; contains public sector information licensed under the Open Government Licence v3.0). Oats receive a separate review flag. The FODMAP seed does not reproduce the Monash app database, portion thresholds or the full ACG table. It only indicates potential sources and never certifies low/high FODMAP status of a scanned product. No-match is unknown. Run `USDA_API_KEY=<key> dart run tool/sync_dietary.dart` periodically to attach USDA FoodData Central FDC IDs to each entry. The command uses an atomic file replacement and leaves the previous data untouched if the request fails. USDA search results are evidence links, not automatic gluten, lactose or FODMAP classifications. Monash data is not copied; only its official reference link may be retained. Confirm commercial reuse terms before expanding third-party content. Original translations and aliases are maintained by Navilo, not endorsed by source organizations.
 
@@ -134,10 +148,10 @@ Barcode responses now preserve original ingredient text and expose source date, 
 
 
 ### Barcode data sources (current development configuration)
-- Exact barcode lookup checks the personal library, the configured approved Supabase catalogue, the bundled Turkish product catalogue, then Open Food Facts, Open Beauty Facts, Open Products Facts and Open Pet Food Facts.
+- Exact barcode lookup checks the personal library, the configured approved Supabase catalogue, the bundled Turkish product catalogue, then Open Food Facts, Open Beauty Facts, Open Products Facts and Open Pet Food Facts. If the selected category has no bundled or shared record, the other category is checked before the online providers.
 - USDA demo fallback has been removed; missing ingredients lead to the label photo flow.
 - Source names, links and missing-content/service diagnostics remain visible.
-- No paid providers or GS1 subscriptions are connected. Automatic manufacturer/licensed feeds are research candidates only. The bundled catalogue contains 347 individually sourced food records and works without online provider access; source links and check dates are retained. See [bundled catalogue](docs/TURKEY_BUNDLED_CATALOG.md) and the [submitted food lists audit](docs/SUBMITTED_FOOD_LISTS_AUDIT_20261013.md).
+- No paid providers or GS1 subscriptions are connected. Automatic manufacturer/licensed feeds are research candidates only. The bundled catalogue contains 808 food and 918 cosmetic records with source links and works without online provider access; source links and check dates are retained. See [bundled catalogue](docs/TURKEY_BUNDLED_CATALOG.md) and the [submitted food lists audit](docs/SUBMITTED_FOOD_LISTS_AUDIT_20261013.md).
 - Open Food Facts data reuse must follow its ODbL attribution and applicable share-alike obligations: https://openfoodfacts.github.io/documentation/docs/Product-Opener/api/tutorials/license-be-on-the-legal-side/
 
 ### Turkey catalog acquisition
@@ -159,7 +173,7 @@ Saved food and cosmetic products support optional gallery photos and camera phot
 Library rows show a larger product photo and name; ingredient details open on tap. Food barcode records can use front images from images.openfoodfacts.org under CC BY-SA 3.0, with source and licence attribution in product details. Personal photos take priority. No arbitrary web image search or automatic public photo upload is performed. Remote images require connectivity.
 
 ### Shared catalogue and community contributions
-Run Flutter with `--dart-define-from-file=config/supabase.local.json` to enable the Supabase catalogue. Barcode lookup uses personal records first, then exact barcode/category records that a reviewer approved, then Open Facts providers. Lookup does not upload user data. After OCR review and an explicit opt-in, the app can submit the barcode, product name and reviewed ingredient text to a private Supabase moderation queue. The submission is not immediately visible to others; only a trusted reviewer can approve it. Photos and profile/preferences are not shared. See [Supabase setup](docs/SUPABASE_SETUP.md) and [product library](docs/PRODUCT_LIBRARY.md).
+Run Flutter with `--dart-define-from-file=config/supabase.local.json` to enable the Supabase catalogue. Barcode lookup uses personal records first, then exact barcode/category records that a reviewer approved, then Open Facts providers. Lookup does not upload user data. After OCR review and an explicit opt-in, the app can submit the barcode, product name and reviewed ingredient text to a private Supabase moderation queue. The submission is not immediately visible to others; only a trusted reviewer can approve it, following the steps in [Supabase setup](docs/SUPABASE_SETUP.md). Photos and profile/preferences are not shared. See [Supabase setup](docs/SUPABASE_SETUP.md) and [product library](docs/PRODUCT_LIBRARY.md).
 
 Contributions are not automatically written to Open Food Facts. Its official API requires an authenticated contributor account, and updates affect the live community dataset. A future integration should use a separate per-product consent and preview, keep credentials out of the mobile app, preserve source attribution/licensing, and submit only user-reviewed data. Navilo does not scrape retailer websites.
 
