@@ -35,14 +35,50 @@ product name and ingredient text for `navilo_submissions` automatically. Persona
 photos and preferences are not uploaded. If the device is offline, the queue is
 kept in the local product store and retried when the app starts or resumes after
 the connection returns. Enable **Authentication → Sign In / Providers →
-Anonymous Sign-ins** in the Supabase dashboard. Sessions are currently
-memory-only; this prototype does not implement persistent contributor accounts or
-contribution management. Configure abuse protection before a public rollout.
+Anonymous Sign-ins** in the Supabase dashboard. The app keeps the refresh token
+in the device's secure storage, so one installation stays one contributor; it
+opens a new anonymous session only when Supabase refuses the stored token. This
+prototype does not implement contributor accounts or contribution management.
+Configure abuse protection before a public rollout.
 The `202610140001_submission_upsert.sql` migration makes a later save of the same
 barcode replace that contributor's pending version instead of creating a stale
 duplicate.
 
-Submissions remain pending until a trusted reviewer approves them with
-`navilo_approve_submission`. Only approved records are returned to other users.
+Submissions remain pending until a trusted reviewer decides on them (see below).
+Only approved records are returned to other users.
 Local saves work even when submission or authentication fails. Library barcode
 lookup also supports photo-first records whose file ID differs from the barcode.
+
+## Reviewing contributions
+
+Run `supabase/migrations/202701020001_submission_review.sql` once in SQL Editor.
+Both review functions can be called only from SQL Editor or with the
+service-role key, never from the app.
+
+1. List the queue:
+
+   ```sql
+   select id, barcode, category, product_name, ingredients, created_at
+   from public.navilo_submissions where status = 'pending' order by created_at;
+   ```
+
+2. Compare the text with real evidence for the same barcode. The source type is
+   `label_photo`, `manufacturer`, `retailer` or `open_food_facts`, the address
+   must start with `https://`, and the date is when you checked it.
+
+3. Approve or reject:
+
+   ```sql
+   select public.navilo_approve_submission(
+     '<id>', 'manufacturer', 'https://example.com/product', now());
+
+   select public.navilo_reject_submission('<id>', 'Does not match the label');
+   ```
+
+Approval overwrites an existing catalogue row with the same barcode and category.
+
+The live project also has publication columns (`label_verified`,
+`publication_status`, `valid_until`) that these migrations do not create, and its
+read rules may require them (see `CATALOGUE_DATABASE_SYNC_20261015.md`).
+Approval does not set them, so check that an approved product is actually
+returned to the app before telling a contributor it is public.
