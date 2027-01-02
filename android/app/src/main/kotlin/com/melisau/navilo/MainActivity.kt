@@ -1,4 +1,4 @@
-package com.example.navilo
+package com.melisau.navilo
 
 import io.flutter.embedding.android.FlutterActivity
 
