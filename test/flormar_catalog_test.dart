@@ -49,7 +49,7 @@ void main() {
     expect(white.name, contains('319'));
     final brown = await repo.find('8682536036115', category: 'cosmetic');
     expect(brown.name, contains('HOT CHOCOLATE'));
-    await expectLater(repo.find('8682536035880', category: 'food'),
-        throwsA(isA<ProductLookupException>()));
+    final fromFoodTab = await repo.find('8682536035880', category: 'food');
+    expect(fromFoodTab.category, 'cosmetic');
   });
 }

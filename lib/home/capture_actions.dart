@@ -271,6 +271,7 @@ extension _CaptureActions on _HomePageState {
       final loadedPolicy = await policy;
       if (!mounted) return;
       _update(() {
+        category = product.category;
         productRecord = product;
         productName = product.name;
         label.text = product.ingredients;
