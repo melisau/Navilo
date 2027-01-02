@@ -24,6 +24,36 @@ void main() {
     expect(p.raw, raw);
     expect(p.ingredients, isNot(contains('Gluten miktarı')));
   });
+  test('Stops the list at Turkish labels in upper, title and lower case', () {
+    const labels = [
+      'ENERJİ VE BESİN ÖĞELERİ',
+      'Enerji ve Besin Öğeleri',
+      'enerji ve besin öğeleri',
+      'BESİN DEĞERLERİ',
+      'Besin Değerleri',
+      'besin değerleri',
+      'ÜRETİCİ',
+      'Üretici',
+      'üretici',
+      'NET MİKTAR',
+      'Net Miktar',
+      'net miktar',
+      'GIDA İŞLETMECİSİ',
+      'Gıda İşletmecisi',
+      'gıda işletmecisi',
+      'TAVSİYE EDİLEN',
+      'Tavsiye Edilen',
+      'tavsiye edilen',
+      'ALERJEN BEYANI',
+      'KULLANICI GRUBU',
+      'GLUTEN MİKTARI',
+    ];
+    for (final label in labels) {
+      final p = IngredientText.parse(
+          'İÇİNDEKİLER: ŞEKER, FINDIK YAĞI.\n$label: 100 g');
+      expect(p.ingredients, 'ŞEKER, FINDIK YAĞI.', reason: label);
+    }
+  });
   test('Heading missing preserves text without inventing list', () {
     final p = IngredientText.parse('blurred text');
     expect(p.headingFound, false);

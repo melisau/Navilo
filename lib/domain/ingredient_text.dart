@@ -56,14 +56,16 @@ class IngredientText {
     final starts = heading.allMatches(searchText).toList();
     if (starts.isEmpty) return IngredientText(raw, cleanOcr(raw.trim()), false);
     final sections = <String>[];
+    // Written in folded form: it is matched against searchText, not raw.
     final stop = RegExp(
-        r'(?:alerjen\s*(?:beyanı)?|allergens?|kann\s+spuren|besin\s+(?:değerleri|öğeleri)|enerji\s+ve|nutrition|gıda\s+işletmecisi|üretici|saklama|storage|tavsiye\s+edilen|kullanıcı\s+grubu|gluten\s+miktarı|trocken,|mindestens\s+haltbar|hergestellt|net\s+miktar)',
+        r'(?:alerjen\s*(?:beyani)?|allergens?|kann\s+spuren|besin\s+(?:degerleri|ogeleri)|enerji\s+ve|nutrition|gida\s+isletmecisi|uretici|saklama|storage|tavsiye\s+edilen|kullanici\s+grubu|gluten\s+miktari|trocken,|mindestens\s+haltbar|hergestellt|net\s+miktar)',
         caseSensitive: false);
     for (var i = 0; i < starts.length; i++) {
-      var section = raw.substring(starts[i].end,
-          i + 1 < starts.length ? starts[i + 1].start : raw.length);
-      final end = stop.firstMatch(section);
-      if (end != null) section = section.substring(0, end.start);
+      final from = starts[i].end;
+      final to = i + 1 < starts.length ? starts[i + 1].start : raw.length;
+      final end = stop.firstMatch(searchText.substring(from, to));
+      // Cut the original text so its spelling stays untouched.
+      final section = raw.substring(from, end == null ? to : from + end.start);
       // Keep every language section: no product-specific scoring or guessing.
       if (section.trim().isNotEmpty) sections.add(section.trim());
     }
