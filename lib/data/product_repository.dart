@@ -11,6 +11,9 @@ class ProductRecord {
   final String code, name, ingredients, sourceUrl;
   final String sourceName;
   final String mayContain;
+
+  /// 'food' or 'cosmetic': can differ from the category the user searched in.
+  final String category;
   final String? imageUrl;
   final String? imageSourceUrl;
   final String? sourceType;
@@ -31,6 +34,7 @@ class ProductRecord {
       this.modified, this.allergens, this.traces, this.labels,
       {this.sourceName = 'Open Food Facts',
       this.mayContain = '',
+      this.category = 'food',
       this.imageUrl,
       this.imageSourceUrl,
       this.sourceType,
@@ -72,7 +76,8 @@ class ProductRecord {
       String host = 'world.openfoodfacts.org',
       String sourceName = 'Open Food Facts',
       bool nameMatched = false,
-      String? nameLookupSource}) {
+      String? nameLookupSource,
+      String category = 'food'}) {
     if (!isValidGtin(code) || excludedCatalogueCodes.contains(code)) {
       throw const FormatException('Unsupported barcode');
     }
@@ -111,6 +116,7 @@ class ProductRecord {
         tags('traces_tags'),
         tags('labels_tags'),
         sourceName: sourceName,
+        category: category,
         sourceType: 'open_food_facts',
         nutrition: NutritionFacts.fromOpenFoodFacts(p['nutriments']),
         nameMatched: nameMatched,
@@ -238,6 +244,7 @@ class ProductRepository {
             [],
             [],
             sourceName: 'Navilo Community',
+            category: category,
             sourceType: row['source_type'] as String,
             verifiedAt: DateTime.parse(row['verified_at'] as String),
             verificationStatus: 'verified');
@@ -293,16 +300,7 @@ class ProductRepository {
     }
     if (query.isEmpty) return const [];
 
-    final sources = category == 'cosmetic'
-        ? const [
-            ('world.openbeautyfacts.org', 'Open Beauty Facts'),
-            ('world.openproductsfacts.org', 'Open Products Facts'),
-          ]
-        : const [
-            ('world.openfoodfacts.org', 'Open Food Facts'),
-            ('world.openproductsfacts.org', 'Open Products Facts'),
-            ('world.openpetfoodfacts.org', 'Open Pet Food Facts'),
-          ];
+    final sources = _openFactsSources(category);
     final candidates = <ProductRecord>[];
     final seenCodes = <String>{};
     // Prefer Turkish catalogue entries first; when sparse, search globally too.
@@ -336,6 +334,7 @@ class ProductRepository {
                   english: english,
                   host: host,
                   sourceName: source,
+                  category: category,
                   nameMatched: true,
                   nameLookupSource: nameLookupSource);
               seenCodes.add(code);
@@ -354,6 +353,18 @@ class ProductRepository {
     }
     return candidates;
   }
+
+  static List<(String, String)> _openFactsSources(String category) =>
+      category == 'cosmetic'
+          ? const [
+              ('world.openbeautyfacts.org', 'Open Beauty Facts'),
+              ('world.openproductsfacts.org', 'Open Products Facts'),
+            ]
+          : const [
+              ('world.openfoodfacts.org', 'Open Food Facts'),
+              ('world.openproductsfacts.org', 'Open Products Facts'),
+              ('world.openpetfoodfacts.org', 'Open Pet Food Facts'),
+            ];
 
   Future<ProductRecord?> _findCurated(String code, String category) async {
     final records = await (_curatedRecords ??= _loadCuratedRecords());
@@ -428,6 +439,7 @@ class ProductRepository {
           (item['traces'] as List? ?? []).whereType<String>().toList(),
           (item['labels'] as List? ?? []).whereType<String>().toList(),
           sourceName: item['source_name'] as String? ?? 'Navilo curated label',
+          category: category,
           sourceType: field('source_type'),
           verifiedAt: DateTime.parse(field('verified_at')),
           verificationStatus: field('status'),
@@ -463,59 +475,66 @@ class ProductRepository {
       throw const FormatException('Unsupported barcode');
     }
     final attempts = <String>[];
+    void failed(String source, Object error) {
+      final attempt = '$source: ${failureMessage(error, english: english)}';
+      // The same outage can hit both categories; report it once.
+      if (!attempts.contains(attempt)) attempts.add(attempt);
+    }
+
     String? resolvedName;
-    ProductRecord? curatedFallback;
-    // Reviewed label/manufacturer/retailer evidence precedes community data.
-    try {
-      final product = await _findCurated(code, category);
-      if (product != null) {
-        if (product.sourceType != 'open_food_facts') return product;
-        curatedFallback = product;
-      }
-    } catch (error) {
-      attempts.add(
-          'Navilo curated data: ${failureMessage(error, english: english)}');
-    }
-    if (catalogConfigured) {
-      onProgress?.call(1);
+    // The selected category wins, but a barcode scanned on the wrong tab must
+    // still be found.
+    final categories = [category, category == 'food' ? 'cosmetic' : 'food'];
+    for (final current in categories) {
+      ProductRecord? curatedFallback;
+      // Reviewed label/manufacturer/retailer evidence precedes community data.
       try {
-        final product = await findCommunity(code, category);
-        if (product != null) return product;
+        final product = await _findCurated(code, current);
+        if (product != null) {
+          if (product.sourceType != 'open_food_facts') return product;
+          curatedFallback = product;
+        }
       } catch (error) {
-        attempts.add(
-            'Navilo Community: ${failureMessage(error, english: english)}');
+        failed('Navilo curated data', error);
       }
+      if (catalogConfigured) {
+        onProgress?.call(1);
+        try {
+          final product = await findCommunity(code, current);
+          if (product != null) return product;
+        } catch (error) {
+          failed('Navilo Community', error);
+        }
+      }
+      if (curatedFallback != null) return curatedFallback;
     }
-    if (curatedFallback != null) return curatedFallback;
     onProgress?.call(2);
     // Product type can be misclassified in any community database, so check
     // every sibling dataset. ProductRecord.parse only accepts status == 1 and
     // a non-empty ingredient list. Keep the matched dataset as attribution.
-    final sources = category == 'cosmetic'
-        ? const [
-            ('world.openbeautyfacts.org', 'Open Beauty Facts'),
-            ('world.openproductsfacts.org', 'Open Products Facts'),
-          ]
-        : const [
-            ('world.openfoodfacts.org', 'Open Food Facts'),
-            ('world.openproductsfacts.org', 'Open Products Facts'),
-            ('world.openpetfoodfacts.org', 'Open Pet Food Facts'),
-          ];
-    for (final (host, source) in sources) {
-      try {
-        final json = await load(Uri.https(host, '/api/v2/product/$code.json', {
-          'fields':
-              'code,product_name,product_name_tr,product_name_en,ingredients_text,ingredients_text_tr,ingredients_text_en,allergens_tags,traces_tags,labels_tags,last_modified_t,image_front_url,nutriments'
-        }));
-        return ProductRecord.parse(code, json,
-            english: english, host: host, sourceName: source);
-      } catch (error) {
-        if (error is FormatException &&
-            error.message == 'Ingredients unavailable') {
-          final name = error.source?.toString().trim() ?? '';
-          if (name.isNotEmpty) resolvedName ??= name;
+    final tried = <String>{};
+    for (final current in categories) {
+      for (final (host, source) in _openFactsSources(current)) {
+        if (!tried.add(host)) continue;
+        try {
+          final json =
+              await load(Uri.https(host, '/api/v2/product/$code.json', {
+            'fields':
+                'code,product_name,product_name_tr,product_name_en,ingredients_text,ingredients_text_tr,ingredients_text_en,allergens_tags,traces_tags,labels_tags,last_modified_t,image_front_url,nutriments'
+          }));
+          return ProductRecord.parse(code, json,
+              english: english,
+              host: host,
+              sourceName: source,
+              category: current);
+        } catch (error) {
+          if (error is FormatException &&
+              error.message == 'Ingredients unavailable') {
+            final name = error.source?.toString().trim() ?? '';
+            if (name.isNotEmpty) resolvedName ??= name;
+          }
+          failed(source, error);
         }
-        attempts.add('$source: ${failureMessage(error, english: english)}');
       }
     }
     throw ProductLookupException(attempts, resolvedName: resolvedName);

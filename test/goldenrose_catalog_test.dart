@@ -61,8 +61,8 @@ void main() {
     final mini101 = await repo.find('8691190643010', category: 'cosmetic');
     expect(mini101.name, contains('101'));
     expect(mini101.code, isNot('8691190504014'));
-    await expectLater(repo.find('8691190703004', category: 'food'),
-        throwsA(isA<ProductLookupException>()));
+    final fromFoodTab = await repo.find('8691190703004', category: 'food');
+    expect(fromFoodTab.category, 'cosmetic');
   });
 
   test('Velvet Matte uses source GTINs and separates possible pigments',

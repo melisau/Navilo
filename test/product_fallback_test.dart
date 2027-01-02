@@ -16,7 +16,7 @@ void main() {
     expect(p.ingredients, 'Milk, sugar');
     expect(p.sourceName, 'Open Food Facts');
   });
-  test('Missing food products use only food-compatible databases', () async {
+  test('Missing food products check food databases, then cosmetic ones', () async {
     final hosts = <String>[];
     final repo = ProductRepository(loader: (uri) async {
       hosts.add(uri.host);
@@ -27,11 +27,12 @@ void main() {
     await expectLater(
         repo.find('12345670'),
         throwsA(isA<ProductLookupException>()
-            .having((e) => e.attempts.length, 'attempt count', 4)));
+            .having((e) => e.attempts.length, 'attempt count', 5)));
     expect(hosts, [
       'world.openfoodfacts.org',
       'world.openproductsfacts.org',
-      'world.openpetfoodfacts.org'
+      'world.openpetfoodfacts.org',
+      'world.openbeautyfacts.org'
     ]);
   });
 
