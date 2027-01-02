@@ -93,14 +93,24 @@ extension _AppFlow on _HomePageState {
     }
   }
 
-  Future<void> syncPendingSubmissions() async {
-    if (!ProductRepository.catalogConfigured || syncingSubmissions) return;
+  Future<void> syncPendingSubmissions() {
+    if (!ProductRepository.catalogConfigured ||
+        syncingSubmissions ||
+        wipingData) {
+      return Future.value();
+    }
     syncingSubmissions = true;
+    return submissionSync = _sendPendingSubmissions();
+  }
+
+  Future<void> _sendPendingSubmissions() async {
     try {
       final store = await localStore;
       final pending = await store.pendingSubmissions();
       var failed = 0;
       for (final item in pending) {
+        // Deleting all data must not be followed by another send.
+        if (wipingData) return;
         if (!CommunitySubmission.accepts(item.product.barcode)) {
           // Can never be accepted; retrying would keep it queued forever.
           await store.removePendingSubmission(item);
@@ -129,6 +139,93 @@ extension _AppFlow on _HomePageState {
       syncingSubmissions = false;
     }
   }
+
+  Future<void> confirmDeleteAllData() async {
+    final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+              title: Text(copy('Tüm veriler silinsin mi?', 'Delete all data?')),
+              content: SingleChildScrollView(
+                  child: Text(copy(
+                      'Bu telefondaki ürünler, fotoğraflar, bekleyen gönderimler, tercihler, alerji seçimleri, cilt sonucu ve saklanan oturum silinecek. Geri alınamaz. Ortak kataloğa daha önce gönderilenler sunucuda kalır.',
+                      'Products, photos, pending contributions, preferences, allergy choices, the skin result and the stored session on this phone will be deleted. This cannot be undone. Anything already sent to the shared catalogue stays on the server.'))),
+              actions: [
+                TextButton(
+                    onPressed: () => Navigator.pop(ctx, false),
+                    child: Text(copy('Vazgeç', 'Cancel'))),
+                FilledButton(
+                    onPressed: () => Navigator.pop(ctx, true),
+                    child: Text(copy('Hepsini sil', 'Delete everything'))),
+              ],
+            ));
+    if (confirmed != true || !mounted) return;
+    await deleteAllData();
+  }
+
+  Future<void> deleteAllData() async {
+    final messenger = ScaffoldMessenger.of(context);
+    final done = copy('Cihazdaki verilerin silindi.',
+        'Your data on this device was deleted.');
+    final failed = copy('Verilerin bir kısmı silinemedi. Tekrar dene.',
+        'Some data could not be deleted. Please retry.');
+    wipingData = true;
+    // A removal still waiting for its undo period must not run afterwards.
+    messenger.clearSnackBars();
+    _update(() => reading = true);
+    var deleted = false;
+    try {
+      // A send already under way would write the queue and session again.
+      // Its own failure must not stop the deletion.
+      await submissionSync?.catchError((Object _) {});
+      await wipeLocalData(
+          products: await localStore,
+          settings: await settingsStore,
+          session: widget.communitySession ?? CommunitySubmission.session,
+          temporaryDirectories:
+              widget.temporaryDirectories ?? await deviceTemporaryDirectories());
+      deleted = true;
+    } catch (_) {
+      // Reported below; what could be deleted is already gone.
+    }
+    ProductRepository.clearLookupCache();
+    PaintingBinding.instance.imageCache.clear();
+    wipingData = false;
+    if (!mounted) return;
+    if (!deleted) {
+      _update(() => reading = false);
+      await refreshRecent();
+      messenger.showSnackBar(SnackBar(content: Text(failed)));
+      return;
+    }
+    _update(() {
+      reading = false;
+      resetProduct();
+      page = 0;
+      category = 'food';
+      onboarding = true;
+      english = false;
+      skin = 'Henüz seçilmedi';
+      skinResult = null;
+      preferences.clear();
+      recentProducts = [];
+      libraryProducts = [];
+      libraryQuery = '';
+      libraryTab = 0;
+      catalogueQuery = '';
+      contributionQuery = '';
+      criteriaQuery = '';
+      hideConflicting = false;
+      catalogueConflictCache.clear();
+      storageError = null;
+    });
+    messenger.showSnackBar(SnackBar(content: Text(done)));
+  }
+
+  Future<List<Directory>> deviceTemporaryDirectories() async => [
+        await getTemporaryDirectory(),
+        // iOS pickers write to NSTemporaryDirectory, not the caches folder.
+        if (Platform.isIOS) Directory.systemTemp,
+      ];
 
   String dateLabel(DateTime value) {
     final date = value.toLocal();

@@ -246,6 +246,11 @@ class LocalProductStore {
     return updated;
   }
 
+  /// Deletes every product, photo and pending submission.
+  Future<void> clear() async {
+    if (await directory.exists()) await directory.delete(recursive: true);
+  }
+
   Future<void> remove(String barcode, String category) async {
     final file = _file(barcode, category);
     if (await file.exists()) {

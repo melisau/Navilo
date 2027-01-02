@@ -261,6 +261,9 @@ class ProductRepository {
   static Future<Map<String, ProductRecord>>? _curatedRecords;
   static final Map<String, String> _upcTitleCache = {};
 
+  /// Forgets barcode titles looked up during this run.
+  static void clearLookupCache() => _upcTitleCache.clear();
+
   /// Resolve a barcode title through UPCitemdb, then offer Open Facts
   /// ingredients as candidates. Callers must ask the user before selection.
   Future<List<ProductRecord>> findNameCandidates({

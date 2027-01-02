@@ -284,6 +284,23 @@ extension _ProfileScreen on _HomePageState {
                 persistSettings();
               }),
         ])),
+        const Divider(height: 32),
+        ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.privacy_tip_outlined),
+            title: Text(copy('Gizlilik politikası', 'Privacy policy')),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                builder: (_) => PrivacyPolicyPage(english: english)))),
+        ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: Icon(Icons.delete_forever_outlined,
+                color: Theme.of(context).colorScheme.error),
+            title: Text(
+                copy('Cihazdaki tüm verilerimi sil',
+                    'Delete all my data on this device'),
+                style: TextStyle(color: Theme.of(context).colorScheme.error)),
+            onTap: confirmDeleteAllData),
         const SizedBox(height: 20),
       ],
           title: copy('Profil ve ayarlar', 'Profile & settings'),
