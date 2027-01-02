@@ -48,7 +48,7 @@ Bu düğme, daha önce ortak kataloğa gönderdiğin bilgileri sunucudan silmez.
 
 ## İletişim
 
-E-posta:
+E-posta: budgetbuddy.main.info@gmail.com
 
 <!-- en -->
 
@@ -102,4 +102,4 @@ This button does not remove information you have already sent to the shared cata
 
 ## Contact
 
-Email:
+Email: budgetbuddy.main.info@gmail.com
