@@ -16,3 +16,6 @@ ios/Pods/
 android/.kotlin/
 config/*.local.json
 supabase/.temp/
+
+# Release signing (never commit)
+android/key.properties
