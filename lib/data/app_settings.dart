@@ -45,6 +45,17 @@ class AppSettingsStore {
     }
   }
 
+  /// Runs after any queued save, so it cannot be undone by one.
+  Future<void> clear() {
+    final next = _pendingSave.then((_) async {
+      for (final file in [_file, File('${_file.path}.tmp')]) {
+        if (await file.exists()) await file.delete();
+      }
+    });
+    _pendingSave = next.catchError((Object _) {});
+    return next;
+  }
+
   // Serialize rapid preference taps so an older write cannot replace a newer one.
   Future<void> save(AppSettings settings) {
     final next = _pendingSave.then((_) async {

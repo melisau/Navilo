@@ -28,6 +28,8 @@ import 'domain/dietary_analysis.dart';
 import 'domain/nutrition.dart';
 import 'domain/preference_fit.dart';
 import 'data/community_submission.dart';
+import 'data/community_session.dart';
+import 'data/local_data_wipe.dart';
 import 'theme/navilo_theme.dart';
 
 part 'home/app_flow.dart';
@@ -42,6 +44,7 @@ part 'home/dietary_panel.dart';
 part 'home/home_screen.dart';
 part 'home/library_screen.dart';
 part 'home/nutrition_review.dart';
+part 'home/privacy_screen.dart';
 part 'home/product_lookup.dart';
 part 'home/profile_screen.dart';
 part 'home/result_screen.dart';
@@ -57,13 +60,19 @@ class IngredientApp extends StatelessWidget {
   final AppSettings? initialSettings;
   final List<LocalProduct>? initialProducts;
   final Policy? initialPolicy;
+
+  /// Tests replace these; the defaults use the device.
+  final CommunitySession? communitySession;
+  final List<Directory>? temporaryDirectories;
   const IngredientApp(
       {super.key,
       this.storageDirectory,
       this.persistSettings = true,
       this.initialSettings,
       this.initialProducts,
-      this.initialPolicy});
+      this.initialPolicy,
+      this.communitySession,
+      this.temporaryDirectories});
   @override
   Widget build(BuildContext context) => MaterialApp(
         debugShowCheckedModeBanner: false,
@@ -74,7 +83,9 @@ class IngredientApp extends StatelessWidget {
             persistSettings: persistSettings,
             initialSettings: initialSettings,
             initialProducts: initialProducts,
-            initialPolicy: initialPolicy),
+            initialPolicy: initialPolicy,
+            communitySession: communitySession,
+            temporaryDirectories: temporaryDirectories),
       );
 }
 
@@ -84,13 +95,17 @@ class HomePage extends StatefulWidget {
   final AppSettings? initialSettings;
   final List<LocalProduct>? initialProducts;
   final Policy? initialPolicy;
+  final CommunitySession? communitySession;
+  final List<Directory>? temporaryDirectories;
   const HomePage(
       {super.key,
       this.storageDirectory,
       this.persistSettings = true,
       this.initialSettings,
       this.initialProducts,
-      this.initialPolicy});
+      this.initialPolicy,
+      this.communitySession,
+      this.temporaryDirectories});
   @override
   State<HomePage> createState() => _HomePageState();
 }
@@ -185,6 +200,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       ProductRepository().listCurated(category: catalogueCategory);
   bool contributing = false;
   bool syncingSubmissions = false;
+  Future<void>? submissionSync;
+  bool wipingData = false;
   String contributionQuery = '';
   late final Future<List<dynamic>> contributionCandidates = rootBundle
       .loadString('assets/contribution_candidates.json')
@@ -283,8 +300,12 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                                           const CircularProgressIndicator(),
                                           const SizedBox(height: 24),
                                           Text(
-                                              copy('Ürün bilgisi hazırlanıyor',
-                                                  'Preparing product information'),
+                                              wipingData
+                                                  ? copy('Veriler siliniyor',
+                                                      'Deleting your data')
+                                                  : copy(
+                                                      'Ürün bilgisi hazırlanıyor',
+                                                      'Preparing product information'),
                                               style: Theme.of(context)
                                                   .textTheme
                                                   .titleLarge),
